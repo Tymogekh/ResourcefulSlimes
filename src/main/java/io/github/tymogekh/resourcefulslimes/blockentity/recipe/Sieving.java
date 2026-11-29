@@ -7,10 +7,10 @@ import io.github.tymogekh.resourcefulslimes.init.ItemInit;
 import io.github.tymogekh.resourcefulslimes.ResourcefulSlimes;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentPatch;
+import net.minecraft.core.registries.codec.RegistryFileCodec;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.RegistryFileCodec;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
@@ -25,7 +25,7 @@ import java.util.List;
 
 public class Sieving implements Recipe<Sieving.@NotNull SievingRecipeInput> {
     public static final MapCodec<Sieving> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(
-            RegistryFileCodec.create(ResourceSlime.Variant.REGISTRY_KEY, ResourceSlime.Variant.CODEC).fieldOf("required_variant").forGetter(Sieving::getVariantHolder),
+            RegistryFileCodec.create(ResourceSlime.Variant.REGISTRY_KEY, ResourceSlime.Variant.CODEC, true).fieldOf("required_variant").forGetter(Sieving::getVariantHolder),
             ExtraCodecs.POSITIVE_INT.fieldOf("ticks").forGetter(Sieving::getTicks),
             ExtraCodecs.POSITIVE_FLOAT.fieldOf("chance").forGetter(Sieving::getChance),
             ItemStackTemplate.CODEC.fieldOf("result").forGetter(Sieving::getResult)

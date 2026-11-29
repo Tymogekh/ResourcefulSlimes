@@ -112,7 +112,7 @@ public class ResourcefulSlimes {
             })).build());
 
     public ResourcefulSlimes(IEventBus bus, ModContainer container){
-        container.registerConfig(ModConfig.Type.COMMON, Config.SPEC, MOD_ID + "-common.toml");
+        container.registerConfig(ModConfig.Type.SYNCED, Config.SPEC, MOD_ID + "-synced.toml");
         DATA_COMPONENT_TYPES.register(bus);
         ENTITY_DATA_SERIALIZERS.register(bus);
         BlockInit.BLOCKS.register(bus);

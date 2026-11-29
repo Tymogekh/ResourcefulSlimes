@@ -3,6 +3,7 @@ package io.github.tymogekh.resourcefulslimes.datagen;
 import io.github.tymogekh.resourcefulslimes.init.BlockInit;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.loot.BlockLootSubProvider;
+import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.level.block.Block;
 import org.jetbrains.annotations.NotNull;
@@ -11,8 +12,8 @@ import java.util.Collections;
 import java.util.List;
 
 public class BlockLootTableGenerator extends BlockLootSubProvider {
-    public BlockLootTableGenerator(HolderLookup.Provider registries) {
-        super(Collections.emptySet(), FeatureFlags.REGISTRY.allFlags(), registries);
+    public BlockLootTableGenerator(LootTableSubProvider.Context context) {
+        super(Collections.emptySet(), FeatureFlags.REGISTRY.allFlags(), context);
     }
 
     @Override

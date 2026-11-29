@@ -1,6 +1,5 @@
 package io.github.tymogekh.resourcefulslimes.blockentity.gui;
 
-import io.github.tymogekh.resourcefulslimes.ResourcefulSlimes;
 import io.github.tymogekh.resourcefulslimes.blockentity.SlimeFeederBlockEntity;
 import io.github.tymogekh.resourcefulslimes.blockentity.slot.ModifiedSlot;
 import io.github.tymogekh.resourcefulslimes.init.BlockInit;

@@ -18,12 +18,12 @@ public class BlockTagsGenerator extends BlockTagsProvider {
     @Override
     protected void addTags(HolderLookup.@NotNull Provider provider) {
         tag(BlockTags.MINEABLE_WITH_AXE)
-                .add(BlockInit.SLIME_FEEDER_BLOCK.getKey())
-                .add(BlockInit.SLIME_SIEVE_BLOCK.getKey());
+                .add(BlockInit.SLIME_FEEDER_BLOCK.key())
+                .add(BlockInit.SLIME_SIEVE_BLOCK.key());
 
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
-                .add(BlockInit.SLIME_FEEDER_BLOCK.getKey())
-                .add(BlockInit.SLIME_SIEVE_BLOCK.getKey())
-                .add(BlockInit.SLIME_LAB_BLOCK.getKey());
+                .add(BlockInit.SLIME_FEEDER_BLOCK.key())
+                .add(BlockInit.SLIME_SIEVE_BLOCK.key())
+                .add(BlockInit.SLIME_LAB_BLOCK.key());
     }
 }

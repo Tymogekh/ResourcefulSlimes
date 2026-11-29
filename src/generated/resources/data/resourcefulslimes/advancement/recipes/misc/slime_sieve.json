@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "resourcefulslimes:slime_sieve"
+        "recipes": "resourcefulslimes:slime_sieve"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -1,6 +1,5 @@
 package io.github.tymogekh.resourcefulslimes.block;
 
-import com.mojang.serialization.MapCodec;
 import io.github.tymogekh.resourcefulslimes.blockentity.SlimeSieveBlockEntity;
 import io.github.tymogekh.resourcefulslimes.init.BlockEntityInit;
 import net.minecraft.core.BlockPos;
@@ -19,8 +18,6 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class SlimeSieveBlock extends BaseEntityBlock {
-
-    private static final MapCodec<SlimeSieveBlock> CODEC = simpleCodec(SlimeSieveBlock::new);
 
     public SlimeSieveBlock(Properties p_49224_) {
         super(p_49224_);
@@ -47,11 +44,6 @@ public class SlimeSieveBlock extends BaseEntityBlock {
     @Override
     public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(@NotNull Level level, @NotNull BlockState state, @NotNull BlockEntityType<T> blockEntityType) {
         return blockEntityType == BlockEntityInit.SLIME_SIEVE_ENTITY.get() && !level.isClientSide() ? SlimeSieveBlockEntity::tick : null;
-    }
-
-    @Override
-    protected @NotNull MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Override

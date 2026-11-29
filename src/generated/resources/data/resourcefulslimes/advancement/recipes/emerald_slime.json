@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "resourcefulslimes:emerald_slime"
+        "recipes": "resourcefulslimes:emerald_slime"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

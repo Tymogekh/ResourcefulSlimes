@@ -52,6 +52,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.scores.PlayerTeam;
 import net.neoforged.neoforge.event.EventHooks;
@@ -308,7 +309,7 @@ public class ResourceSlime extends Slime implements Bucketable, HasCustomInvento
                     if (pos.closerThan(checkedPos, 10)) {
                         if (level.getBlockEntity(checkedPos) instanceof SlimeFeederBlockEntity) {
                             return Optional.of(checkedPos);
-                        } else if (visited.stream().noneMatch(x -> Arrays.equals(x, current)) && !level.getBlockState(checkedPos).isViewBlocking(level, checkedPos)) {
+                        } else if (visited.stream().noneMatch(x -> Arrays.equals(x, current)) && !level.getBlockState(checkedPos).isViewBlocking(level, checkedPos, AABB.INFINITE)) {
                             visited.add(current.clone());
                             queue.addLast(current.clone());
                         }
@@ -325,7 +326,7 @@ public class ResourceSlime extends Slime implements Bucketable, HasCustomInvento
     }
 
     @Override
-    protected boolean isDealsDamage() {
+    protected boolean canDealDamage() {
         return false;
     }
 
@@ -474,7 +475,7 @@ public class ResourceSlime extends Slime implements Bucketable, HasCustomInvento
             --this.giveUpTimer;
             if(this.nearestFeederPos != null && this.feeder != null && this.feeder.getNutrition() > 0) {
                 this.slime.lookAt(EntityAnchorArgument.Anchor.FEET, new Vec3(this.nearestFeederPos).add(0.5F, 1.0F, 0.5F));
-                ((AbstractCubeMob.CubeMobMoveControl<?>) this.slime.moveControl).setDirection(this.slime.getYRot(), this.slime.isDealsDamage());
+                ((AbstractCubeMob.CubeMobMoveControl<?>) this.slime.moveControl).setDirection(this.slime.getYRot(), this.slime.canDealDamage());
                 if (this.feeder != null && this.slime.blockPosition().closerThan(this.nearestFeederPos, 2)) {
                     int slimeHunger = Config.MAX_SATURATION.get() - this.slime.entityData.get(SATURATION);
                     if (this.feeder.getNutrition() - slimeHunger > 0) {

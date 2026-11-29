@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "resourcefulslimes:diamond_from_sieving"
+        "recipes": "resourcefulslimes:diamond_from_sieving"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

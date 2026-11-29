@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "resourcefulslimes:slime_lab"
+        "recipes": "resourcefulslimes:slime_lab"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

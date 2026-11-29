@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "key": {
     "B": "minecraft:iron_bars",
-    "C": "#c:cobblestones",
+    "C": "minecraft:cobblestone",
     "I": "#c:ingots/iron",
     "P": "#minecraft:planks"
   },

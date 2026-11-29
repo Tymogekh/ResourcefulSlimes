@@ -43,7 +43,7 @@ public class SlimeFeederScreen extends AbstractContainerScreen<@NotNull SlimeFee
                 18, 51, 0, 0, this.leftPos + 97, this.topPos + 64 - scaled, 18, scaled);
         if (mouseX > this.leftPos + 97 && mouseX < this.leftPos + 115 && mouseY > this.topPos + 15 && mouseY < this.topPos + 64) {
             graphics.tooltip(this.getFont(), List.of(ClientTooltipComponent.create(FormattedCharSequence.forward(String.valueOf(this.getMenu().getNutrition()), Style.EMPTY))),
-                    mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, ItemStack.EMPTY.get(DataComponents.TOOLTIP_STYLE));
+                    mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, ItemStack.EMPTY.get(DataComponents.TOOLTIP_STYLE), false);
         }
         extractTooltip(graphics, mouseX, mouseY);
     }

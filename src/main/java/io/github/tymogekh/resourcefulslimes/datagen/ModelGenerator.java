@@ -30,17 +30,17 @@ public class ModelGenerator extends ModelProvider {
         blockModels.blockStateOutput.accept(
                 MultiVariantGenerator.dispatch(BlockInit.SLIME_FEEDER_BLOCK.get())
                         .with(PropertyDispatch.initial(SlimeFeederBlock.FILLED)
-                                .select(false, BlockModelGenerators.plainVariant(TexturedModel.CUBE_TOP_BOTTOM
+                                .select(false, BlockModelGenerators.plainVariant(TexturedModel.CUBE_BOTTOM_TOP
                                         .updateTexture(mapping -> mapping.put(TextureSlot.TOP, new Material(mcLocation("block/oak_planks")))
                                                 .put(TextureSlot.SIDE, new Material(modLocation("block/slime_feeder")))
                                                 .put(TextureSlot.BOTTOM, new Material(mcLocation("block/cobblestone"))))
                                         .create(BlockInit.SLIME_FEEDER_BLOCK.get(), blockModels.modelOutput)))
-                                .select(true, BlockModelGenerators.plainVariant(TexturedModel.CUBE_TOP_BOTTOM
+                                .select(true, BlockModelGenerators.plainVariant(TexturedModel.CUBE_BOTTOM_TOP
                                         .updateTexture(mapping -> mapping.put(TextureSlot.TOP, new Material(mcLocation("block/oak_planks")))
                                                 .put(TextureSlot.SIDE, new Material(modLocation("block/slime_feeder_filled")))
                                                 .put(TextureSlot.BOTTOM, new Material(mcLocation("block/cobblestone"))))
                                         .createWithSuffix(BlockInit.SLIME_FEEDER_BLOCK.get(), "_filled", blockModels.modelOutput)))));
-        blockModels.createTrivialBlock(BlockInit.SLIME_SIEVE_BLOCK.get(), TexturedModel.CUBE_TOP_BOTTOM.updateTexture(mapping ->
+        blockModels.createTrivialBlock(BlockInit.SLIME_SIEVE_BLOCK.get(), TexturedModel.CUBE_BOTTOM_TOP.updateTexture(mapping ->
                 mapping.put(TextureSlot.SIDE, new Material(modLocation("block/slime_sieve")))
                     .put(TextureSlot.TOP, new Material(modLocation("block/slime_sieve_top")))
                     .put(TextureSlot.BOTTOM, new Material(mcLocation("block/cobblestone")))));

@@ -20,9 +20,9 @@ public class ItemTagGeneration extends ItemTagsProvider {
     @Override
     protected void addTags(HolderLookup.@NotNull Provider provider) {
         tag(Tags.Items.SLIME_BALLS)
-                .add(ItemInit.RESOURCE_SLIME_BALL.getKey());
+                .add(ItemInit.RESOURCE_SLIME_BALL.key());
 
         tag(Tags.Items.BUCKETS_ENTITY_DRY)
-                .add(ItemInit.RESOURCE_SLIME_BUCKET.getKey());
+                .add(ItemInit.RESOURCE_SLIME_BUCKET.key());
     }
 }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "resourcefulslimes:cobblestone_slime"
+        "recipes": "resourcefulslimes:cobblestone_slime"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

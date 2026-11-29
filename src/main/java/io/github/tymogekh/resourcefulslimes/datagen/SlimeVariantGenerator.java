@@ -1,11 +1,11 @@
 package io.github.tymogekh.resourcefulslimes.datagen;
 
 import io.github.tymogekh.resourcefulslimes.entity.ResourceSlime;
-import net.minecraft.core.RegistrySetBuilder;
+import net.minecraft.core.registries.SingleRegistryBootstrap;
 import net.minecraft.data.worldgen.BootstrapContext;
 import org.jetbrains.annotations.NotNull;
 
-public class SlimeVariantGenerator implements RegistrySetBuilder.RegistryBootstrap<ResourceSlime.Variant> {
+public class SlimeVariantGenerator implements SingleRegistryBootstrap<ResourceSlime.Variant> {
     public SlimeVariantGenerator() {}
 
     @Override

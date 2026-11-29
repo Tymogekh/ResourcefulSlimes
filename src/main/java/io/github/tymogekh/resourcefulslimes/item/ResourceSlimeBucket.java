@@ -11,6 +11,7 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.material.Fluids;
 import org.jetbrains.annotations.NotNull;
@@ -32,7 +33,7 @@ public class ResourceSlimeBucket extends MobBucketItem {
                     context.getItemInHand().shrink(1);
                 }
                 player.addItem(new ItemStack(Items.BUCKET));
-                player.swing(context.getHand());
+                player.swing(context.getHand(), SwingAnimation.DEFAULT, true);
             }
         }
         return InteractionResult.SUCCESS;

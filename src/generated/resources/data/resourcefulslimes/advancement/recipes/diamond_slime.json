@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "resourcefulslimes:diamond_slime"
+        "recipes": "resourcefulslimes:diamond_slime"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

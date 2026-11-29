@@ -32,7 +32,7 @@ public class ResourceSlimeLayer extends RenderLayer<@NotNull SlimeRenderState, @
             this.slimeModel.setupAnim(slimeRenderState);
             submitNodeCollector.order(1).submitModel(this.slimeModel,
                     slimeRenderState, poseStack, renderType, i, LivingEntityRenderer.getOverlayCoords(slimeRenderState, 0.0F),
-                    tint, null, slimeRenderState.outlineColor, null);
+                    tint, null, slimeRenderState.outlineColor);
         }
     }
 }

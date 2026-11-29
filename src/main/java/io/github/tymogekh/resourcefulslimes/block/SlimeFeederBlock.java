@@ -23,7 +23,6 @@ import org.jetbrains.annotations.Nullable;
 
 public class SlimeFeederBlock extends BaseEntityBlock {
 
-    private static final MapCodec<SlimeFeederBlock> CODEC = simpleCodec(SlimeFeederBlock::new);
     public static final BooleanProperty FILLED = BooleanProperty.create("filled");
 
     public SlimeFeederBlock(Properties properties) {
@@ -57,11 +56,6 @@ public class SlimeFeederBlock extends BaseEntityBlock {
     public static void changeBlockState(Level level, BlockState state, BlockPos pos, boolean target){
         BlockState blockState = state.setValue(FILLED, target);
         level.setBlock(pos, blockState, 3);
-    }
-
-    @Override
-    protected @NotNull MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Override

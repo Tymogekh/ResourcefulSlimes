@@ -9,11 +9,11 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.codec.RegistryFileCodec;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.RegistryFileCodec;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.component.CustomData;
@@ -30,7 +30,7 @@ import java.util.List;
 public class SlimeCreation implements Recipe<SlimeCreation.@NotNull SlimeCreationInput> {
     public static final MapCodec<SlimeCreation> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(
             SizedIngredient.NESTED_CODEC.listOf().fieldOf("ingredients").forGetter(SlimeCreation::getIngredients),
-            RegistryFileCodec.create(ResourceSlime.Variant.REGISTRY_KEY, ResourceSlime.Variant.CODEC).fieldOf("output_variant").forGetter(SlimeCreation::getOutputVariantHolder)
+            RegistryFileCodec.create(ResourceSlime.Variant.REGISTRY_KEY, ResourceSlime.Variant.CODEC, true).fieldOf("output_variant").forGetter(SlimeCreation::getOutputVariantHolder)
     ).apply(inst, SlimeCreation::new));
     public static final StreamCodec<RegistryFriendlyByteBuf, SlimeCreation> STREAM_CODEC = StreamCodec.composite(
             SizedIngredient.STREAM_CODEC.apply(ByteBufCodecs.list()), SlimeCreation::getIngredients, ResourceSlime.Variant.STREAM_CODEC, SlimeCreation::getOutputVariantHolder, SlimeCreation::new
@@ -119,10 +119,6 @@ public class SlimeCreation implements Recipe<SlimeCreation.@NotNull SlimeCreatio
 
     public List<SizedIngredient> getIngredients() {
         return this.ingredients;
-    }
-
-    public ResourceSlime.Variant getOutputVariant() {
-        return this.outputVariant.value();
     }
 
     public Holder<ResourceSlime.Variant> getOutputVariantHolder() {

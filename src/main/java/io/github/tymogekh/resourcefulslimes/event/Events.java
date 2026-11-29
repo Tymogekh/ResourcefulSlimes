@@ -15,7 +15,6 @@ import io.github.tymogekh.resourcefulslimes.init.MenuInit;
 import io.github.tymogekh.resourcefulslimes.item.tints.BucketEntityVariantTint;
 import io.github.tymogekh.resourcefulslimes.item.tints.ResourceSlimeBallTint;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.loot.LootTableProvider;
@@ -29,13 +28,11 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
 import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
-import net.neoforged.neoforge.registries.DataPackRegistryEvent;
+import net.neoforged.neoforge.registries.NewDatapackRegistryEvent;
 
-import java.util.Collections;
-import java.util.List;
-import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
 @EventBusSubscriber(modid = ResourcefulSlimes.MOD_ID)
@@ -50,23 +47,30 @@ public class Events {
     }
 
     @SubscribeEvent
-    private static void registerDataPackRegistries(DataPackRegistryEvent.NewRegistry event) {
-        event.dataPackRegistry(ResourceSlime.Variant.REGISTRY_KEY, ResourceSlime.Variant.CODEC, ResourceSlime.Variant.CODEC, builder -> builder.sync(true).defaultKey(ResourceSlime.Variant.EMPTY));
+    private static void registerDataPackRegistries(NewDatapackRegistryEvent event) {
+        event.<ResourceSlime.Variant>worldRegistry(builder -> builder
+                .key(ResourceSlime.Variant.REGISTRY_KEY)
+                .codec(ResourceSlime.Variant.CODEC)
+                .networkCodec(ResourceSlime.Variant.CODEC)
+                .configurator(configurator -> configurator.defaultKey(ResourceSlime.Variant.EMPTY).sync(true)));
+    }
+
+    @SubscribeEvent
+    private static void gatherDataRegistryData(GatherDataRegistryEntriesEvent event) {
+        event.add(RecipeGenerator.create())
+                .lootTable(new LootTableProvider.SubProviderEntry(EntityLootTableGenerator::new, LootContextParamSets.ENTITY), new LootTableProvider.SubProviderEntry(BlockLootTableGenerator::new, LootContextParamSets.BLOCK))
+                .add(ResourceSlime.Variant.REGISTRY_KEY, new SlimeVariantGenerator());
     }
 
     @SubscribeEvent
     private static void gatherData(GatherDataEvent.Client event) {
         DataGenerator generator = event.getGenerator();
         PackOutput output = generator.getPackOutput();
-        event.createDatapackRegistryObjects(new RegistrySetBuilder().add(ResourceSlime.Variant.REGISTRY_KEY, new SlimeVariantGenerator()), Set.of(ResourcefulSlimes.MOD_ID));
-        CompletableFuture<HolderLookup.Provider> provider = event.getLookupProvider();
+        CompletableFuture<HolderLookup.Provider> provider = event.getReloadableLookupProvider();
         event.addProvider(new ModelGenerator(output));
         event.addProvider(new LangGeneration(output, "en_us"));
         event.addProvider(new BlockTagsGenerator(output, provider));
         event.addProvider(new ItemTagGeneration(output, provider));
-        event.addProvider(new LootTableProvider(output, Collections.emptySet(),
-                List.of(new LootTableProvider.SubProviderEntry(EntityLootTableGenerator::new, LootContextParamSets.ENTITY), new LootTableProvider.SubProviderEntry(BlockLootTableGenerator::new, LootContextParamSets.BLOCK)), provider));
-        event.addProvider(new RecipeGenerator.Runner(output, provider));
     }
 
     @SubscribeEvent

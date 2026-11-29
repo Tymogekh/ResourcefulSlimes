@@ -74,7 +74,7 @@ public class SievingCategory implements IRecipeCategory<Sieving> {
     @Override
     public void createRecipeExtras(@NotNull IRecipeExtrasBuilder builder, @NotNull Sieving recipe, @NotNull IFocusGroup focuses) {
         IDrawableAnimated animated_progress = this.helper.createAnimatedDrawable(this.progress_sprite, recipe.getTicks(), IDrawableAnimated.StartDirection.LEFT, false);
-        builder.addDrawable(animated_progress, 81, 34);
+        builder.addDrawableWidget(animated_progress).setPosition(81, 34);
     }
 
     @Override

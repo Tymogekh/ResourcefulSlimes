@@ -7,6 +7,7 @@ import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.util.RandomSource;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
 
 public class ItemColoredParticle extends BreakingItemParticle {
@@ -22,7 +23,7 @@ public class ItemColoredParticle extends BreakingItemParticle {
     public static class Provider extends ItemParticleProvider<@NotNull ItemColoredParticleOption> implements ParticleProvider<@NotNull ItemColoredParticleOption> {
 
         @Override
-        public @org.jspecify.annotations.Nullable Particle createParticle(ItemColoredParticleOption itemColoredParticleOption, @NotNull ClientLevel clientLevel, double x, double y, double z, double v3, double v4, double v5, @NotNull RandomSource randomSource) {
+        public @Nullable Particle createParticle(ItemColoredParticleOption itemColoredParticleOption, @NotNull ClientLevel clientLevel, double x, double y, double z, double v3, double v4, double v5, @NotNull RandomSource randomSource) {
             Vector3f color = itemColoredParticleOption.getColor();
             ItemColoredParticle particle = new ItemColoredParticle(clientLevel, x, y, z, v3, v4, v5, this.getSprite(itemColoredParticleOption.getItem(), clientLevel, randomSource), itemColoredParticleOption);
             particle.setColor(color.x(), color.y(), color.z());

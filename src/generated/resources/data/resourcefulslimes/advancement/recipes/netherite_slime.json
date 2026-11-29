@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "resourcefulslimes:netherite_slime"
+        "recipes": "resourcefulslimes:netherite_slime"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

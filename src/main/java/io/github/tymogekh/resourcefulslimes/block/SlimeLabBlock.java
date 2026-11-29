@@ -25,16 +25,10 @@ import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.Nullable;
 
 public class SlimeLabBlock extends BaseEntityBlock {
-    private static final MapCodec<SlimeLabBlock> CODEC = simpleCodec(SlimeLabBlock::new);
     public static final EnumProperty<@NotNull Direction> FACING = HorizontalDirectionalBlock.FACING;
 
     public SlimeLabBlock(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected @NotNull MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Override
